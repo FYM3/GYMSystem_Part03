@@ -130,7 +130,7 @@ namespace GYMSystem_Part03.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("MemberShip");
+                    b.ToTable("MemberShips");
                 });
 
             modelBuilder.Entity("GYMSystem_Part03.Entites.Plan", b =>

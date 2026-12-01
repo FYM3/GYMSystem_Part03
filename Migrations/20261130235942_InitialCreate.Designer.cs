@@ -13,8 +13,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GYMSystem_Part03.Migrations
 {
     [DbContext(typeof(GymDBContext))]
-    [Migration("20261130222753_Inl")]
-    partial class Inl
+    [Migration("20261130235942_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -133,7 +133,7 @@ namespace GYMSystem_Part03.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("MemberShip");
+                    b.ToTable("MemberShips");
                 });
 
             modelBuilder.Entity("GYMSystem_Part03.Entites.Plan", b =>

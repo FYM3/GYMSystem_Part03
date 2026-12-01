@@ -1,3 +1,8 @@
+using GYMSystem_Part03.Context;
+using GYMSystem_Part03.Repositories;
+using GYMSystem_Part03.Repositories.Classes;
+using Microsoft.EntityFrameworkCore;
+
 namespace GYMSystem_Part03
 {
     public class Program
@@ -8,6 +13,14 @@ namespace GYMSystem_Part03
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDBContext>(option =>
+            {
+                option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
 
             var app = builder.Build();
 

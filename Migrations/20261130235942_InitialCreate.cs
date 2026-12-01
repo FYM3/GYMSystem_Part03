@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace GYMSystem_Part03.Migrations
 {
     /// <inheritdoc />
-    public partial class Inl : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -82,7 +82,7 @@ namespace GYMSystem_Part03.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "MemberShip",
+                name: "MemberShips",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -96,15 +96,15 @@ namespace GYMSystem_Part03.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MemberShip", x => x.Id);
+                    table.PrimaryKey("PK_MemberShips", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_MemberShip_Members_MemberId",
+                        name: "FK_MemberShips_Members_MemberId",
                         column: x => x.MemberId,
                         principalTable: "Members",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_MemberShip_Plans_PlanId",
+                        name: "FK_MemberShips_Plans_PlanId",
                         column: x => x.PlanId,
                         principalTable: "Plans",
                         principalColumn: "Id",
@@ -151,13 +151,13 @@ namespace GYMSystem_Part03.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_MemberShip_MemberId",
-                table: "MemberShip",
+                name: "IX_MemberShips_MemberId",
+                table: "MemberShips",
                 column: "MemberId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_MemberShip_PlanId",
-                table: "MemberShip",
+                name: "IX_MemberShips_PlanId",
+                table: "MemberShips",
                 column: "PlanId");
 
             migrationBuilder.CreateIndex(
@@ -182,7 +182,7 @@ namespace GYMSystem_Part03.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "MemberShip");
+                name: "MemberShips");
 
             migrationBuilder.DropTable(
                 name: "Sessions");
