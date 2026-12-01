@@ -9,5 +9,6 @@
         public bool IsActive { get; set; }
 
         public ICollection<MemberShip> PlanSubscription { get; set; } = default!;
+
     }
 }

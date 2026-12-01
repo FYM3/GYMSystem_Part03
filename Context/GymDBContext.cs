@@ -6,10 +6,11 @@ namespace GYMSystem_Part03.Context
 {
     public class GymDBContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDBContext(DbContextOptions<GymDBContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server =.; Database = GYMSystemDB; Trusted_Connection = True; TrustServerCertificate = True;");
+            
         }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
@@ -22,6 +23,7 @@ namespace GYMSystem_Part03.Context
           public DbSet<Plan> Plans { get; set; } = default!;
           public DbSet<Session> Sessions { get; set; } = default!;
           public DbSet<Trainer> Trainers { get; set; } = default!;
+          public DbSet<MemberShip> MemberShips { get; internal set; }
 
         #endregion
     }
